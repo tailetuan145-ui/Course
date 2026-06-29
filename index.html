@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English for Law Enforcement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0A2540;
+            --secondary-blue: #1A56DB;
+            --accent-yellow: #FACC15;
+            --bg-gray: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            /* Thay link ảnh nền lớn vào url() bên dưới */
+            background-image: url('LINK_ANH_NEN_HERO_CUA_BAN.jpg'); 
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to right, rgba(10,37,64,0.9) 0%, rgba(10,37,64,0.4) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero h3 {
+            color: var(--accent-yellow);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-blue);
+            color: white;
+            border: none;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            margin-left: 10px;
+        }
+
+        /* --- Global Card Styles --- */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Welcome Section --- */
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .welcome-img {
+            width: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        /* --- Course at a Glance --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item i {
+            font-size: 2rem;
+            color: var(--secondary-blue);
+            margin-bottom: 10px;
+        }
+
+        .stat-item.green i { color: #10B981; }
+        .stat-item.orange i { color: #F59E0B; }
+        .stat-item.purple i { color: #8B5CF6; }
+        .stat-item.pink i { color: #EC4899; }
+
+        .stat-item h4 { font-size: 1.5rem; margin-bottom: 5px; }
+        .stat-item p { color: var(--text-light); font-size: 0.9rem; }
+
+        /* --- What You Will Be Able To Do --- */
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .objectives-grid i {
+            font-size: 2.5rem;
+            color: var(--secondary-blue);
+            margin-bottom: 15px;
+        }
+
+        /* --- Info Cards (Institution & Instructor) --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .info-flex-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .institution-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .instructor-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* --- How to Get Started Section --- */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            text-align: center;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .step {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Mũi tên điều hướng giữa các bước */
+        .step:not(:last-child)::after {
+            content: "\f30b"; /* Icon mũi tên ngang */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: #CBD5E1;
+            position: absolute;
+            top: 30px;
+            right: -30px; 
+            font-size: 1.5rem;
+        }
+
+        /* Khung chứa Icon */
+        .step-icon-wrapper {
+            position: relative;
+            width: 85px;
+            height: 85px;
+            margin-bottom: 15px;
+            background: #F9FAFB;
+            border-radius: 50%;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .step-icon-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Vòng tròn chứa số thứ tự */
+        .step-badge {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .bg-blue { background-color: #3B82F6; }
+        .bg-green { background-color: #10B981; }
+        .bg-orange { background-color: #F59E0B; }
+        .bg-purple { background-color: #8B5CF6; }
+        .bg-pink { background-color: #EC4899; }
+
+        .step p {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        /* --- Footer CTA --- */
+        .footer-cta {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-yellow {
+            background-color: var(--accent-yellow);
+            color: var(--primary-blue);
+            border: none;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .welcome-grid, .info-grid { grid-template-columns: 1fr; }
+            .stats-grid, .objectives-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-cta { flex-direction: column; text-align: center; gap: 20px; }
+            
+            /* Căn chỉnh lại mũi tên hướng xuống cho Mobile */
+            .steps-container { flex-direction: column; gap: 50px; }
+            .step:not(:last-child)::after {
+                content: "\f063"; /* Mũi tên hướng xuống */
+                top: auto;
+                bottom: -35px;
+                right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <div class="hero-content">
+            <h3>Welcome to</h3>
+            <h1>English for Law Enforcement</h1>
+            <p>Interactive • Visual • AI-powered Learning</p>
+            <a href="#" class="btn btn-primary"><i class="fas fa-play"></i> Start Learning</a>
+            <a href="#" class="btn btn-outline"><i class="fas fa-book-open"></i> View Learning Pathway</a>
+        </div>
+    </div>
+
+    <div class="card welcome-grid">
+        <div>
+            <h2 class="section-title"><i class="fas fa-hand-wave"></i> Welcome!</h2>
+            <p>This platform supports your learning journey through interactive, visually engaging, and technology-enhanced resources for English in law enforcement contexts. Whether you are studying independently or participating in classroom activities, this website will help you learn effectively, stay motivated, and achieve your goals.</p>
+        </div>
+        <div>
+            <img src="LINK_ANH_LOP_HOC_CUA_BAN.jpg" alt="Classroom" class="welcome-img">
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title"><i class="fas fa-chart-bar"></i> Course at a Glance</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <i class="fas fa-book-open"></i>
+                <h4>12</h4>
+                <p>Units</p>
+            </div>
+            <div class="stat-item green">
+                <i class="fas fa-clipboard-check"></i>
+                <h4>150+</h4>
+                <p>Learning Activities</p>
+            </div>
+            <div class="stat-item orange">
+                <i class="fas fa-clock"></i>
+                <h4>40</h4>
+                <p>Hours Estimated Study Time</p>
+            </div>
+            <div class="stat-item purple">
+                <i class="fas fa-edit"></i>
+                <h4>10</h4>
+                <p>Quizzes</p>
+            </div>
+            <div class="stat-item pink">
+                <i class="fas fa-trophy"></i>
+                <h4>Certificate</h4>
+                <p>Upon Completion</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title"><i class="fas fa-bullseye"></i> What You Will Be Able to Do</h2>
+        <div class="objectives-grid">
+            <div>
+                <i class="fas fa-car-side"></i>
+                <p>Conduct vehicle checks in English.</p>
+            </div>
+            <div>
+                <i class="fas fa-comments" style="color: #10B981;"></i>
+                <p>Communicate with foreign drivers confidently.</p>
+            </div>
+            <div>
+                <i class="fas fa-file-alt" style="color: #F59E0B;"></i>
+                <p>Use appropriate police terminology in basic reports.</p>
+            </div>
+            <div>
+                <i class="fas fa-globe" style="color: #8B5CF6;"></i>
+                <p>Apply English in international law enforcement situations.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-grid">
+        <div class="card">
+            <h2 class="section-title"><i class="fas fa-university"></i> About the Institution</h2>
+            <div class="info-flex-container">
+                <img src="C:\Users\ADMIN\Music\WEB\ANH TRUONG.png" alt="People's Police University" class="institution-img">
+                <div>
+                    <h3>People's Police University</h3>
+                    <p style="margin-top: 10px; color: var(--text-light); font-size: 0.9rem;">A leading institution in training high-quality police officers, committed to excellence in education, research, and international cooperation.</p>
+                    <a href="#" style="color: var(--secondary-blue); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Learn more about PPU →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title"><i class="fas fa-user-tie"></i> Meet Your Instructor</h2>
+            <div class="info-flex-container">
+                <img src="C:\Users\ADMIN\Music\WEB\Picture1.jpg" alt="Instructor" class="instructor-img">
+                <div>
+                    <h3>Nguyen Phan Hien Anh</h3>
+                    <ul style="color: var(--text-light); font-size: 0.9rem; margin-top: 10px; padding-left: 20px;">
+                        <li>Lecturer - Faculty of Foreign Languages & Informatics</li>
+                        <li>English for Law Enforcement</li>
+                        <li>Research Interests: ESP, E-learning, AI in Education</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-size: 0.9rem;"><i class="fas fa-envelope"></i> Email: hienanh@ppu.edu.vn</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title"><i class="fas fa-rocket"></i> How to Get Started</h2>
+        <div class="steps-container">
+            
+            <div class="step">
+                <div class="step-icon-wrapper">
+                    <div class="step-badge bg-blue">1</div>
+                    <img src="https://img.icons8.com/color/96/000000/survey.png" alt="Questionnaire">
+                </div>
+                <p>Complete<br>Learning Preference<br>Questionnaire</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon-wrapper">
+                    <div class="step-badge bg-green">2</div>
+                    <img src="https://img.icons8.com/color/96/000000/map-pin.png" alt="Map">
+                </div>
+                <p>Explore the<br>Learning Pathway</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon-wrapper">
+                    <div class="step-badge bg-orange">3</div>
+                    <img src="https://img.icons8.com/color/96/000000/book.png" alt="Book">
+                </div>
+                <p>Start<br>Unit 2: Traffic and<br>Vehicles</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon-wrapper">
+                    <div class="step-badge bg-purple">4</div>
+                    <img src="https://img.icons8.com/color/96/000000/todo-list--v1.png" alt="Activities">
+                </div>
+                <p>Complete Activities<br>and Unit Quiz</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-icon-wrapper">
+                    <div class="step-badge bg-pink">5</div>
+                    <img src="https://img.icons8.com/color/96/000000/bar-chart.png" alt="Progress">
+                </div>
+                <p>Track Your Progress<br>and Achieve<br>Your Goals</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-cta">
+        <div>
+            <h2>Ready to begin your learning journey?</h2>
+            <p style="margin-top: 5px; color: #E5E7EB;">Go to the Home Dashboard and click <strong>Continue Learning</strong> to start where you left off.</p>
+        </div>
+        <a href="#" class="btn-yellow">Go to Dashboard →</a>
+    </div>
+
+</div>
+
+</body>
+</html>
